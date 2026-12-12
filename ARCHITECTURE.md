@@ -76,16 +76,18 @@ Kết luận cấu hình chốt và trade-off: TODO
 Môi trường đo không có micro để chạy `voice-agent run`, nên đã gọi API thật qua endpoint tương thích
 OpenAI (`LLM_BASE_URL`) để đo **latency mức component** và **hành vi grounding dạng text**:
 
-| Đo | Cấu hình | Kết quả (đo thật) |
+| Đo | Provider / model | Kết quả (đo thật) |
 | --- | --- | --- |
-| LLM first-response (prompt ngắn) | `gpt-4.1-mini` | 3.70 s |
-| LLM first-response (prompt ngắn) | `gpt-4.1` | 42.48 s |
-| Grounding behavior (bộ 20 câu, có tool) | `gpt-4.1-mini` | 16/20 (2 câu trong phạm vi bị từ chối nhầm, 1 câu lỗi API) |
-| LLM first-response khi có tool | `gpt-4.1-mini` | TB 8.55 s, cao nhất 32.46 s |
-| TTS / STT | endpoint này | có tên model audio (`gpt-4o-mini-tts`, `gpt-4o-transcribe`) nhưng **TTS trả 503** (3/3 lần); STT chưa đo được vì không tạo được audio |
+| LLM first-response (prompt ngắn) | yescale `gpt-4.1-mini` | 3.70 s |
+| LLM first-response (prompt ngắn) | yescale `gpt-4.1` | 42.48 s |
+| LLM first-response (prompt ngắn) | OpenRouter `openai/gpt-4.1-mini` | 1.32 s |
+| Grounding behavior (bộ 20 câu, có tool) | yescale `gpt-4.1-mini` | 16/20 (2 câu trong phạm vi bị từ chối nhầm, 1 câu lỗi API) |
+| STT (clip 1 giây) | OpenRouter `gpt-4o-transcribe` | 1.40–1.66 s |
+| TTS | yescale / OpenRouter | **không dùng được**: yescale trả 503, OpenRouter không có model TTS |
 
 Các số này **không thay bảng trên** (không phải latency "từ lúc ngừng nói", không có VAD/barge-in).
-Giá trị chính: `gpt-4.1-mini` nhanh hơn `gpt-4.1` rất nhiều → giữ model nhỏ cho voice.
+Giá trị chính: `gpt-4.1-mini` nhanh hơn `gpt-4.1` rất nhiều; OpenRouter LLM nhanh hơn yescale.
+Thiếu **TTS** là rào cản cuối để chạy end-to-end.
 
 ## 5. Failure policy
 
