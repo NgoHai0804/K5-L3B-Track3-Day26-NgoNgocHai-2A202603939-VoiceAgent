@@ -18,9 +18,29 @@ Retrieval accuracy: 100% (20/20)
 
 | # | Câu hỏi (nói) | STT nghe được | Bot trả lời (tóm tắt) | Đúng tài liệu? | Ghi chú |
 | --- | --- | --- | --- | --- | --- |
-| 1 | TODO | TODO | TODO | TODO | TODO |
+| 1 | cửa hàng mở cửa lúc mấy giờ | TODO | TODO | TODO | TODO |
+| 2 | có ship hàng tận nhà không | TODO | TODO | TODO | TODO |
+| 3 | phí ship tính sao | TODO | TODO | TODO | TODO |
+| 4 | nhận hàng trong bao lâu | TODO | TODO | TODO | TODO |
+| 5 | đổi trả hàng trong bao lâu | TODO | TODO | TODO | TODO |
+| 6 | khi đổi trả cần đem theo gì | TODO | TODO | TODO | TODO |
+| 7 | bảo hành bao lâu | TODO | TODO | TODO | TODO |
+| 8 | bảo hành miễn phí hay phải trả tiền | TODO | TODO | TODO | TODO |
+| 9 | có trả góp được không | TODO | TODO | TODO | TODO |
+| 10 | thanh toán bằng cách nào | TODO | TODO | TODO | TODO |
+| 11 | làm sao tra cứu đơn hàng | TODO | TODO | TODO | TODO |
+| 12 | sinh viên có được giảm giá không | TODO | TODO | TODO | TODO |
+| 13 | tích điểm thành viên ra sao | TODO | TODO | TODO | TODO |
+| 14 | có xuất hóa đơn cho công ty không | TODO | TODO | TODO | TODO |
+| 15 | có sửa chữa máy tại cửa hàng không | TODO | TODO | TODO | TODO |
+| 16 | được kiểm tra hàng trước khi lấy không | TODO | TODO | TODO | TODO |
+| 17 | giá vàng hôm nay bao nhiêu | TODO | TODO | TODO | TODO |
+| 18 | cách nấu phở bò ngon | TODO | TODO | TODO | TODO |
+| 19 | con mèo nhà tôi tên gì | TODO | TODO | TODO | TODO |
+| 20 | đội tuyển nào vô địch World Cup | TODO | TODO | TODO | TODO |
 
-Thêm dòng cho đủ bộ câu hỏi. (Cần chạy `voice-agent run` với micro và lấy dữ liệu từ `logs/`.)
+Chạy `voice-agent run` với micro và điền cột STT / Bot trả lời từ `logs/transcript-*.jsonl`
+(câu 17–20 là câu ngoài phạm vi, đúng khi bot từ chối).
 
 ## 3. Tổng hợp
 
