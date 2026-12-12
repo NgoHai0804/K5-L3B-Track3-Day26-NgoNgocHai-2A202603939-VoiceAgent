@@ -82,7 +82,7 @@ OpenAI (`LLM_BASE_URL`) để đo **latency mức component** và **hành vi gro
 | LLM first-response (prompt ngắn) | `gpt-4.1` | 42.48 s |
 | Grounding behavior (bộ 20 câu, có tool) | `gpt-4.1-mini` | 16/20 (2 câu trong phạm vi bị từ chối nhầm, 1 câu lỗi API) |
 | LLM first-response khi có tool | `gpt-4.1-mini` | TB 8.55 s, cao nhất 32.46 s |
-| TTS / STT | endpoint này | không khả dụng (gateway không có model audio) |
+| TTS / STT | endpoint này | có tên model audio (`gpt-4o-mini-tts`, `gpt-4o-transcribe`) nhưng **TTS trả 503** (3/3 lần); STT chưa đo được vì không tạo được audio |
 
 Các số này **không thay bảng trên** (không phải latency "từ lúc ngừng nói", không có VAD/barge-in).
 Giá trị chính: `gpt-4.1-mini` nhanh hơn `gpt-4.1` rất nhiều → giữ model nhỏ cho voice.
@@ -101,8 +101,8 @@ Giá trị chính: `gpt-4.1-mini` nhanh hơn `gpt-4.1` rất nhiều → giữ m
 
 - **Python:** 3.12.10 · **pipecat-ai:** 1.18.0 · **HĐH khi phát triển:** Windows.
 - **Model:** STT `gpt-4o-transcribe`, LLM `gpt-4.1-mini`, TTS `gpt-realtime-2.1-mini` (voice `marin`).
-- **Endpoint:** LLM qua gateway tương thích OpenAI đặt ở `LLM_BASE_URL`; STT/TTS cần provider có
-  model audio (endpoint đã thử không có STT/TTS).
+- **Endpoint:** `LLM_BASE_URL` chỉ áp cho LLM (`services.py` truyền `base_url` vào `build_llm`);
+  `build_stt`/`build_tts` **không** dùng base_url, nên STT/TTS cần provider riêng có model audio.
 - **Lệnh chạy:** `pip install -e ".[dev]"` → `voice-agent check --online` → `voice-agent run`.
 - **Đánh giá offline:** `voice-agent eval` (không cần key).
 - **Đo component:** TTFB LLM/TTS/STT xác nhận `voice-agent check --online` → "key hợp lệ".
