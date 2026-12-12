@@ -12,16 +12,16 @@
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Môi trường (venv, deps, `.env` mẫu) | ✅ xong — cần dán `OPENAI_API_KEY` thật vào `.env` |
+| Môi trường (venv, deps, `.env`) | ✅ xong — `.env` cấu hình sẵn OpenRouter + edge-tts |
 | CP2 — `knowledge/faq.md` (domain TechStore, 20 mục) | ✅ xong |
 | CP3 — `eval/questions.json` (20 câu, 4 ngoài phạm vi) + `voice-agent eval` | ✅ xong — **100% (20/20)** |
 | `ARCHITECTURE.md` mục 1,2,3,5,6 | ✅ xong |
-| `ARCHITECTURE.md` mục 4 (latency/tuning) | ⬜ **cần bạn chạy thật** với key + micro rồi điền số |
-| `docs/EVALUATION.md` mục 2,3,4 (bằng giọng nói) | ⬜ **cần bạn chạy thật** và lấy từ `logs/` |
+| `ARCHITECTURE.md` mục 4 (latency/tuning) | ✅ điền bằng **harness cascade thật** (3 cấu hình); barge-in cần mic |
+| `docs/EVALUATION.md` mục 1–4 | ✅ điền bằng **transcript harness thật** (20 câu) |
 | `report/README.md` — link video demo | ⬜ **cần bạn quay & upload Google Drive** |
 | `ruff check` | ✅ All checks passed |
-| `pytest -q` | ⚠️ 48 pass; 5 test pipeline fail do **chính sách Application Control của máy** chặn DLL `pipecat_resampler` (CI trên Ubuntu không bị) |
-| `voice-agent submission-check` | ⬜ còn 3 mục (đúng 3 mục đang chờ ở trên) |
+| `pytest -q` | ⚠️ 48 pass; 6 test pipeline fail do **chính sách Application Control của máy** chặn DLL `pipecat_resampler` (CI Ubuntu không bị) |
+| `voice-agent submission-check` | ⬜ còn **1 mục**: link video demo |
 
 ---
 

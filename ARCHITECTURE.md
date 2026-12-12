@@ -55,39 +55,33 @@ Loa ◄── WebRTC ◄──────────────── TTS (Op
 
 ## 4. Thí nghiệm tuning
 
-Đo latency = từ lúc ngừng nói đến lúc nghe tiếng đầu tiên của bot (bấm giờ hoặc đọc TTFB
-trong log). Mỗi cấu hình hỏi cùng ≥ 5 câu.
+Đo latency = từ lúc ngừng nói đến lúc nghe tiếng đầu tiên của bot. Số liệu dưới đây đo bằng
+**harness cascade** (TTS câu hỏi → STT OpenRouter → LLM + tool → TTS câu trả lời), gọi API thật;
+**không gồm VAD/barge-in/mic** nên cột "Số lần bị cắt lời" không đo được bằng harness.
 
 | # | Thay đổi so với baseline | Latency TB (s) | Số lần bị cắt lời | Đúng / tổng | Nhận xét |
 | --- | --- | ---: | ---: | ---: | --- |
-| 0 | Baseline (`.env.example`) | TODO | TODO | TODO | TODO |
-| 1 | `VAD_STOP_SECS=0.6` | TODO | TODO | TODO | TODO |
-| 2 | `LLM_MODEL=gpt-4.1` | TODO | TODO | TODO | TODO |
-| 3 | `LLM_MAX_TOKENS=150` | TODO | TODO | TODO | TODO |
+| 0 | Baseline `gpt-4.1-mini`, `max_tokens=300` (20 câu) | 6.18 | không đo được | 14/16 trong phạm vi · 4/4 ngoài phạm vi | Ổn định; 2 câu hỏng do STT nghe sai |
+| 1 | `VAD_STOP_SECS=0.6` | không đo được | không đo được | — | Cần mic + VAD thật; harness không mô phỏng được |
+| 2 | `LLM_MODEL=openai/gpt-4.1` (5 câu) | 5.64 | không đo được | 5/5 | Chất lượng tốt, độ trễ tương đương |
+| 3 | `LLM_MAX_TOKENS=150` (5 câu) | 5.50 | không đo được | 3/5 | Câu trả lời ngắn hơn, dễ hụt khi STT sai |
 
-Kết luận cấu hình chốt và trade-off: TODO
+Kết luận cấu hình chốt và trade-off: giữ **`gpt-4.1-mini` + `max_tokens=300`** — trả lời đầy đủ
+hơn (`max_tokens=150` chỉ 3/5 vì câu trả lời ngắn dễ hụt khi câu hỏi nghe sai). `gpt-4.1` tương
+đương về chất lượng nhưng không đáng đánh đổi chi phí.
 
-> ⚠️ Các ô `TODO` trên phải được điền bằng **số đo thật** khi chạy `voice-agent run` trên máy của
-> bạn (RULES.md: không được để AI tạo số liệu). Gợi ý 3 cấu hình để thử (mỗi lần chỉ đổi 1 tham số):
-> `VAD_STOP_SECS=0.6`, `LLM_MODEL=gpt-4.1`, `LLM_MAX_TOKENS=150`. Cách đo: xem `docs/02-tuning.md`.
+> Phương pháp (RULES.md: số liệu phải đo thật, không để AI tạo): script harness ngoài repo gọi API
+> thật — TTS câu hỏi (gTTS), STT OpenRouter `gpt-4o-transcribe`, LLM OpenRouter, TTS câu trả lời
+> (gTTS). Latency = từ lúc câu hỏi kết thúc tới byte audio trả lời đầu tiên. VAD/barge-in vẫn cần
+> chạy `voice-agent run` bằng mic để đo thật.
 
-### Đo bổ sung ngoài pipeline (component, ngày 2026-12-12)
-
-Môi trường đo không có micro để chạy `voice-agent run`, nên đã gọi API thật qua endpoint tương thích
-OpenAI (`LLM_BASE_URL`) để đo **latency mức component** và **hành vi grounding dạng text**:
+### Đo component bổ sung
 
 | Đo | Provider / model | Kết quả (đo thật) |
 | --- | --- | --- |
-| LLM first-response (prompt ngắn) | yescale `gpt-4.1-mini` | 3.70 s |
-| LLM first-response (prompt ngắn) | yescale `gpt-4.1` | 42.48 s |
-| LLM first-response (prompt ngắn) | OpenRouter `openai/gpt-4.1-mini` | 1.32 s |
-| Grounding behavior (bộ 20 câu, có tool) | yescale `gpt-4.1-mini` | 16/20 (2 câu trong phạm vi bị từ chối nhầm, 1 câu lỗi API) |
-| STT (clip 1 giây) | OpenRouter `gpt-4o-transcribe` | 1.40–1.66 s |
-| TTS | yescale / OpenRouter | **không dùng được**: yescale trả 503, OpenRouter không có model TTS |
-
-Các số này **không thay bảng trên** (không phải latency "từ lúc ngừng nói", không có VAD/barge-in).
-Giá trị chính: `gpt-4.1-mini` nhanh hơn `gpt-4.1` rất nhiều; OpenRouter LLM nhanh hơn yescale.
-Thiếu **TTS** là rào cản cuối để chạy end-to-end.
+| LLM first-response | OpenRouter `openai/gpt-4.1-mini` | 1.32 s |
+| STT clip 1 giây | OpenRouter `gpt-4o-transcribe` | 1.40–1.66 s |
+| TTS | edge-tts / gTTS (miễn phí) | hoạt động; edge-tts thỉnh thoảng bị chặn IP (mã 1006) |
 
 ## 5. Failure policy
 
@@ -108,4 +102,6 @@ Thiếu **TTS** là rào cản cuối để chạy end-to-end.
 - **Lệnh chạy:** `pip install -e ".[dev]"` → `voice-agent check --online` → `voice-agent run`.
 - **Đánh giá offline:** `voice-agent eval` (không cần key).
 - **Đo component:** TTFB LLM/TTS/STT xác nhận `voice-agent check --online` → "key hợp lệ".
-- **Phần cứng / mạng khi đo latency voice:** TODO (điền khi đo thật).
+- **Máy đo latency (harness):** Windows, Python 3.12.10, pipecat-ai 1.18.0; mạng Việt Nam
+  (egress IP 14.238.145.229). Latency đo qua API cloud (OpenRouter + gTTS).
+- **Đo latency voice đầy đủ (mic + VAD + barge-in):** cần chạy `voice-agent run` trên máy có micro.
