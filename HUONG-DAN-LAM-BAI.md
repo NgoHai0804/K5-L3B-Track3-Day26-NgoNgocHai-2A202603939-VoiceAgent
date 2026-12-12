@@ -430,3 +430,48 @@ test mới**, cập nhật `ARCHITECTURE.md`, và **số liệu trước/sau** t
 
 > Chú thích: `[x]` xong · `[~]` xong một phần / phụ thuộc môi trường · `[ ]` cần bạn hoàn tất bằng
 > key thật + micro + video.
+
+---
+
+## 10. Cách chạy MIỄN PHÍ: OpenRouter (LLM + STT) + edge-tts (TTS)
+
+Stack $0 (không cần thẻ, không cần key OpenAI):
+
+- **LLM:** OpenRouter → `.env` đặt `OPENAI_API_KEY=<key sk-or-...>` và
+  `LLM_BASE_URL=https://openrouter.ai/api/v1`, `LLM_MODEL=openai/gpt-4.1-mini`.
+- **STT:** dùng chính OpenRouter qua endpoint `/audio/transcriptions`. Trong `services.py`,
+  `build_stt` đã truyền `base_url=cfg.llm_base_url` nên STT đi cùng gateway; giữ
+  `STT_PROVIDER=openai`, `STT_MODEL=gpt-4o-transcribe`.
+- **TTS:** `TTS_PROVIDER=edge` (Microsoft Edge TTS, miễn phí, không key), `TTS_VOICE=vi-VN-HoaiMyNeural`
+  (nam: `vi-VN-NamMinhNeural`). Code ở `src/voice_agent/tts_edge.py`.
+
+> Lưu ý: edge-tts cần mạng tới máy chủ Microsoft; nếu bị chặn, đổi sang `TTS_PROVIDER=cartesia`
+> (free tier) + `CARTESIA_API_KEY`.
+
+### Điền `.env` (Windows PowerShell, trong repo, đã kích hoạt `.venv`)
+
+```dotenv
+OPENAI_API_KEY=sk-or-v1-...            # key OpenRouter
+LLM_BASE_URL=https://openrouter.ai/api/v1
+LLM_PROVIDER=openai
+LLM_MODEL=openai/gpt-4.1-mini
+STT_PROVIDER=openai
+STT_MODEL=gpt-4o-transcribe
+TTS_PROVIDER=edge
+TTS_VOICE=vi-VN-HoaiMyNeural
+```
+
+```powershell
+voice-agent check --online     # ✓ key hợp lệ
+voice-agent run                # mở http://localhost:7860/client, bấm Connect, nói thử
+```
+
+### Nếu muốn thử không cần micro
+
+```powershell
+voice-agent ask "đổi trả hàng trong bao lâu"   # xem retrieval
+voice-agent eval                               # 100%
+```
+
+Sau khi chạy được: đo 3 cấu hình, quay video, điền `ARCHITECTURE.md` §4 và `docs/EVALUATION.md`
+§2–4 như Phần 5–6 hướng dẫn.

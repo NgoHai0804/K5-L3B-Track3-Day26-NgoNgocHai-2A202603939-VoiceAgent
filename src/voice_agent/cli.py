@@ -77,6 +77,8 @@ def ping_provider(cfg, provider: str) -> tuple[bool, str]:
             {"X-API-Key": key, "Cartesia-Version": "2025-04-16"},
         ),
     }
+    if provider not in requests:
+        return True, "provider miễn phí, không cần key"
     url, headers = requests[provider]
     try:
         status = httpx.get(url, headers=headers, timeout=15).status_code

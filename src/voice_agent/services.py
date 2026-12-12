@@ -29,6 +29,8 @@ def build_stt(cfg: AgentConfig):
 
         return OpenAISTTService(
             api_key=cfg.api_key("openai"),
+            # Cho phép STT dùng endpoint tương thích OpenAI (rỗng = api.openai.com mặc định).
+            base_url=cfg.llm_base_url or None,
             settings=OpenAISTTService.Settings(
                 **_drop_empty(model=model, language=_language(cfg.language))
             ),
@@ -85,6 +87,13 @@ def build_tts(cfg: AgentConfig):
                     instructions=cfg.tts_instructions,
                 )
             ),
+        )
+    if cfg.tts_provider == "edge":
+        from .tts_edge import EdgeTTSService
+
+        return EdgeTTSService(
+            voice=cfg.tts_voice,
+            settings=EdgeTTSService.Settings(speed=cfg.tts_speed),
         )
     if cfg.tts_provider == "cartesia":
         from pipecat.services.cartesia.tts import CartesiaTTSService

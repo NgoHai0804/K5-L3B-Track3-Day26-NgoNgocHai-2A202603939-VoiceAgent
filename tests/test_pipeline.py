@@ -40,6 +40,12 @@ def test_bot_module_imports():
             "AnthropicLLMService",
             "CartesiaTTSService",
         ),
+        (
+            {"TTS_PROVIDER": "edge", "TTS_VOICE": "vi-VN-HoaiMyNeural"},
+            "OpenAISTTService",
+            "OpenAILLMService",
+            "EdgeTTSService",
+        ),
     ],
 )
 def test_service_factory(base_env, overrides, stt_cls, llm_cls, tts_cls):
