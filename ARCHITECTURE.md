@@ -71,6 +71,22 @@ Kết luận cấu hình chốt và trade-off: TODO
 > bạn (RULES.md: không được để AI tạo số liệu). Gợi ý 3 cấu hình để thử (mỗi lần chỉ đổi 1 tham số):
 > `VAD_STOP_SECS=0.6`, `LLM_MODEL=gpt-4.1`, `LLM_MAX_TOKENS=150`. Cách đo: xem `docs/02-tuning.md`.
 
+### Đo bổ sung ngoài pipeline (component, ngày 2026-12-12)
+
+Môi trường đo không có micro để chạy `voice-agent run`, nên đã gọi API thật qua endpoint tương thích
+OpenAI (`LLM_BASE_URL`) để đo **latency mức component** và **hành vi grounding dạng text**:
+
+| Đo | Cấu hình | Kết quả (đo thật) |
+| --- | --- | --- |
+| LLM first-response (prompt ngắn) | `gpt-4.1-mini` | 3.70 s |
+| LLM first-response (prompt ngắn) | `gpt-4.1` | 42.48 s |
+| Grounding behavior (bộ 20 câu, có tool) | `gpt-4.1-mini` | 16/20 (2 câu trong phạm vi bị từ chối nhầm, 1 câu lỗi API) |
+| LLM first-response khi có tool | `gpt-4.1-mini` | TB 8.55 s, cao nhất 32.46 s |
+| TTS / STT | endpoint này | không khả dụng (gateway không có model audio) |
+
+Các số này **không thay bảng trên** (không phải latency "từ lúc ngừng nói", không có VAD/barge-in).
+Giá trị chính: `gpt-4.1-mini` nhanh hơn `gpt-4.1` rất nhiều → giữ model nhỏ cho voice.
+
 ## 5. Failure policy
 
 | Tình huống | Hành vi mong muốn | Đã kiểm tra? |
@@ -85,6 +101,9 @@ Kết luận cấu hình chốt và trade-off: TODO
 
 - **Python:** 3.12.10 · **pipecat-ai:** 1.18.0 · **HĐH khi phát triển:** Windows.
 - **Model:** STT `gpt-4o-transcribe`, LLM `gpt-4.1-mini`, TTS `gpt-realtime-2.1-mini` (voice `marin`).
+- **Endpoint:** LLM qua gateway tương thích OpenAI đặt ở `LLM_BASE_URL`; STT/TTS cần provider có
+  model audio (endpoint đã thử không có STT/TTS).
 - **Lệnh chạy:** `pip install -e ".[dev]"` → `voice-agent check --online` → `voice-agent run`.
 - **Đánh giá offline:** `voice-agent eval` (không cần key).
-- **Phần cứng / mạng khi đo latency:** TODO (điền khi đo thật).
+- **Đo component:** TTFB LLM/TTS/STT xác nhận `voice-agent check --online` → "key hợp lệ".
+- **Phần cứng / mạng khi đo latency voice:** TODO (điền khi đo thật).
