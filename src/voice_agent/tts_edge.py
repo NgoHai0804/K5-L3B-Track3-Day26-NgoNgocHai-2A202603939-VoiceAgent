@@ -46,6 +46,49 @@ def _decode_mp3_to_pcm(mp3: bytes, rate: int) -> bytes:
     return bytes(pcm)
 
 
+async def _edge_tts_mp3(text: str, voice: str, rate: str) -> bytes:
+    """Sinh MP3 bằng Microsoft Edge TTS (miễn phí)."""
+    import edge_tts
+
+    communicate = edge_tts.Communicate(text, voice, rate=rate)
+    mp3 = bytearray()
+    async for chunk in communicate.stream():
+        if chunk["type"] == "audio":
+            mp3 += chunk["data"]
+    if not mp3:
+        raise RuntimeError("edge-tts không trả về audio")
+    return bytes(mp3)
+
+
+async def _gtts_mp3(text: str) -> bytes:
+    """Sinh MP3 bằng Google TTS (miễn phí, dự phòng khi edge-tts lỗi)."""
+    from gtts import gTTS
+
+    def _synth() -> bytes:
+        buf = io.BytesIO()
+        gTTS(text, lang="vi").write_to_fp(buf)
+        return buf.getvalue()
+
+    data = await asyncio.to_thread(_synth)
+    if not data:
+        raise RuntimeError("gTTS không trả về audio")
+    return data
+
+
+async def _synthesize_mp3(text: str, voice: str, rate: str) -> bytes:
+    """Thử edge-tts vài lần; nếu vẫn lỗi thì dùng gTTS dự phòng."""
+    last: Exception | None = None
+    for attempt in range(3):
+        try:
+            return await _edge_tts_mp3(text, voice, rate)
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            logger.warning(f"Edge TTS lỗi (lần {attempt + 1}/3): {exc}")
+            await asyncio.sleep(0.5 * (attempt + 1))
+    logger.warning(f"Edge TTS thất bại, dùng gTTS dự phòng. Lỗi cuối: {last}")
+    return await _gtts_mp3(text)
+
+
 class EdgeTTSService(TTSService):
     """Text-to-speech miễn phí qua Microsoft Edge (``edge-tts``)."""
 
@@ -93,32 +136,15 @@ class EdgeTTSService(TTSService):
         """Tổng hợp ``text`` thành audio và yield các frame PCM."""
         if not text.strip():
             return
-        try:
-            import edge_tts
-        except ImportError as exc:  # pragma: no cover
-            yield ErrorFrame(error=f"Thiếu thư viện edge-tts: {exc}")
-            return
-
         voice = self._settings.voice or DEFAULT_VOICE
-        measuring_ttfb = True
         try:
-            communicate = edge_tts.Communicate(text, voice, rate=self._rate_str())
-            mp3 = bytearray()
-            async for chunk in communicate.stream():
-                if chunk["type"] != "audio":
-                    continue
-                if measuring_ttfb:
-                    await self.stop_ttfb_metrics()
-                    measuring_ttfb = False
-                mp3 += chunk["data"]
-
-            pcm = await asyncio.to_thread(_decode_mp3_to_pcm, bytes(mp3), self._out_rate)
+            mp3 = await _synthesize_mp3(text, voice, self._rate_str())
+            await self.stop_ttfb_metrics()
+            pcm = await asyncio.to_thread(_decode_mp3_to_pcm, mp3, self._out_rate)
         except Exception as exc:  # noqa: BLE001
-            yield ErrorFrame(error=f"edge TTS lỗi: {exc}")
+            yield ErrorFrame(error=f"TTS lỗi: {exc}")
             return
 
         step = int(self._out_rate * 0.02) * 2  # ~20ms mono s16
         for i in range(0, len(pcm), step):
-            yield TTSAudioRawFrame(
-                pcm[i : i + step], self._out_rate, 1, context_id=context_id
-            )
+            yield TTSAudioRawFrame(pcm[i : i + step], self._out_rate, 1, context_id=context_id)

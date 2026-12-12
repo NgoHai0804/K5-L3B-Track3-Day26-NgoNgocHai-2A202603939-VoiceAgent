@@ -12,6 +12,7 @@ dependencies = [
     "pipecat-ai[openai,anthropic,deepgram,cartesia,runner,silero,webrtc]>=1.18,<2",
     "python-dotenv>=1.1,<2",
     "edge-tts>=6.1,<8",
+    "gTTS>=2.5,<3",
     "av>=14",
 ]
 
