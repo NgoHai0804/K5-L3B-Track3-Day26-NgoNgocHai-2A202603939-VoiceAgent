@@ -18,10 +18,10 @@
 | `ARCHITECTURE.md` mục 1,2,3,5,6 | ✅ xong |
 | `ARCHITECTURE.md` mục 4 (latency/tuning) | ✅ điền bằng **harness cascade thật** (3 cấu hình); barge-in cần mic |
 | `docs/EVALUATION.md` mục 1–4 | ✅ điền bằng **transcript harness thật** (20 câu) |
-| `report/README.md` — link video demo | ⬜ **cần bạn quay & upload Google Drive** |
+| `report/README.md` — link video demo | ✅ đã có link Google Drive |
 | `ruff check` | ✅ All checks passed |
-| `pytest -q` | ⚠️ 48 pass; 6 test pipeline fail do **chính sách Application Control của máy** chặn DLL `pipecat_resampler` (CI Ubuntu không bị) |
-| `voice-agent submission-check` | ⬜ còn **1 mục**: link video demo |
+| `pytest -q` | ✅ **54 passed** |
+| `voice-agent submission-check` | ✅ **Sẵn sàng nộp bài.** |
 
 ---
 
