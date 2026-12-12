@@ -2,9 +2,10 @@
 
 ## Người nộp
 
-- Họ tên và MSSV (hoặc tên nhóm):
-- Lớp (L3A / L3B):
-- Domain đã chọn:
+- Họ tên và MSSV (hoặc tên nhóm): Ngô Ngọc Hải — 2A202603939
+- Lớp (L3A / L3B): L3B
+- Domain đã chọn: TechStore — cửa hàng thiết bị công nghệ (giờ mở cửa, giao hàng, đổi trả,
+  bảo hành, thanh toán, trả góp, tích điểm, hoá đơn VAT)
 
 ## Video demo
 
@@ -17,6 +18,6 @@ Link video: <dán link Google Drive vào đây>
 
 | Công cụ | Dùng cho phần nào |
 | --- | --- |
-| | |
+| Kilo (AI coding assistant) | Soạn `knowledge/faq.md`, `eval/questions.json`, hoàn thiện `ARCHITECTURE.md` / `docs/EVALUATION.md`, hướng dẫn setup |
 
 Không dùng AI thì ghi "Không sử dụng".

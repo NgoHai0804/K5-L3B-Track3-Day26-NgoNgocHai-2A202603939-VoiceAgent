@@ -1,34 +1,64 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# TechStore — Cẩm nang hỏi đáp
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Tài liệu của cửa hàng thiết bị công nghệ TechStore (dữ liệu mẫu dùng cho lab Day 26).
+Mỗi mục bắt đầu bằng "## " và câu trả lời ngắn gọn để đọc thành tiếng.
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## TechStore mở cửa từ mấy giờ đến mấy giờ?
+TechStore mở cửa từ 8 giờ sáng đến 10 giờ tối tất cả các ngày trong tuần, kể cả thứ bảy và chủ nhật.
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+## Cửa hàng có giao hàng tận nơi không?
+Có. TechStore giao hàng tận nơi trên toàn quốc. Bạn có thể chọn nhận tại nhà hoặc tới cửa hàng lấy hàng.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Phí giao hàng được tính như thế nào?
+Đơn từ 500 nghìn đồng được miễn phí giao hàng nội thành. Đơn dưới mức đó phí giao là 30 nghìn đồng cho nội thành và 50 nghìn đồng cho các tỉnh.
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+## Bao lâu thì tôi nhận được hàng?
+Nội thành nhận trong vòng 1 đến 2 ngày. Các tỉnh khác nhận trong 3 đến 5 ngày làm việc.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Chính sách đổi trả hàng của TechStore như thế nào?
+Bạn được đổi hoặc trả hàng trong 7 ngày kể từ khi nhận, với điều kiện máy còn nguyên hộp và đầy đủ phụ kiện.
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+## Khi đi đổi trả tôi cần mang theo những gì?
+Bạn cần mang sản phẩm, hoá đơn mua hàng và giấy bảo hành nếu có, để nhân viên kiểm tra và xử lý.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Thời gian bảo hành sản phẩm là bao lâu?
+Thời gian bảo hành là 12 tháng cho điện thoại và laptop, và 6 tháng cho phụ kiện, tính từ ngày mua.
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+## Bảo hành có mất phí không?
+Trong thời gian bảo hành, các lỗi do nhà sản xuất được xử lý miễn phí. Chi phí phát sinh chỉ tính khi hư hỏng do người dùng như rơi vỡ hoặc vào nước.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## TechStore có hỗ trợ trả góp không?
+Có. TechStore hỗ trợ trả góp qua thẻ tín dụng và công ty tài chính, kỳ hạn từ 3 đến 12 tháng tuỳ sản phẩm.
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+## Cửa hàng chấp nhận những hình thức thanh toán nào?
+TechStore nhận tiền mặt, thẻ ngân hàng, chuyển khoản và ví điện tử. Bạn có thể thanh toán một phần khi nhận hàng.
+
+## Làm sao để kiểm tra tình trạng đơn hàng đã đặt?
+Bạn vào mục Tra cứu đơn hàng trên website và nhập mã đơn, hoặc gọi tổng đài để được kiểm tra.
+
+## Có ưu đãi nào cho học sinh sinh viên không?
+Có. Học sinh và sinh viên được giảm 5 phần trăm khi xuất trình thẻ học sinh hoặc thẻ sinh viên còn hiệu lực.
+
+## Chương trình khách hàng thân thiết tích điểm như thế nào?
+Mỗi 10 nghìn đồng chi tiêu được tích 1 điểm. Khi đủ 500 điểm bạn đổi được phiếu mua hàng trị giá 50 nghìn đồng.
+
+## TechStore có xuất hoá đơn VAT không?
+Có. TechStore xuất hoá đơn VAT khi bạn yêu cầu. Bạn cần cung cấp tên công ty và mã số thuế trước khi thanh toán.
+
+## Có sửa chữa thiết bị tại cửa hàng không?
+Có. TechStore nhận sửa chữa điện thoại, laptop và máy tính bảng tại trung tâm bảo hành trong cửa hàng.
+
+## Sản phẩm có được kiểm tra trước khi nhận không?
+Có. Bạn nên kiểm tra ngoại hình và cho nhân viên mở máy chạy thử trước khi ký nhận và thanh toán.
+
+## Thông tin cá nhân của khách hàng được bảo mật như thế nào?
+TechStore chỉ dùng thông tin cá nhân để xử lý đơn hàng và bảo hành, không chia sẻ cho bên thứ ba khi chưa được bạn đồng ý.
+
+## Tôi muốn khiếu nại về thái độ nhân viên thì làm thế nào?
+Bạn gọi tổng đài chăm sóc khách hàng hoặc gửi email khiếu nại. TechStore sẽ phản hồi trong vòng 24 giờ làm việc.
+
+## TechStore có chi nhánh ở những đâu?
+TechStore có chi nhánh tại Hà Nội, Đà Nẵng và thành phố Hồ Chí Minh. Địa chỉ từng chi nhánh có trên trang liên hệ.
+
+## Có bán phụ kiện chính hãng không?
+Có. TechStore bán phụ kiện chính hãng như sạc, tai nghe và ốp lưng, tất cả đều có bảo hành.

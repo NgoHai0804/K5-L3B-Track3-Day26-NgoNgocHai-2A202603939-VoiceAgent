@@ -7,10 +7,11 @@ Hỏi bằng **giọng nói** toàn bộ câu trong `eval/questions.json` (cấu
 
 ## 1. Retrieval offline
 
-Dán kết quả dòng cuối của `voice-agent eval`:
+Kết quả `voice-agent eval` (offline, không cần API key) trên `eval/questions.json` (20 câu, 4 câu
+ngoài phạm vi):
 
 ```text
-TODO
+Retrieval accuracy: 100% (20/20)
 ```
 
 ## 2. Kết quả bằng giọng nói
@@ -19,7 +20,7 @@ TODO
 | --- | --- | --- | --- | --- | --- |
 | 1 | TODO | TODO | TODO | TODO | TODO |
 
-Thêm dòng cho đủ bộ câu hỏi.
+Thêm dòng cho đủ bộ câu hỏi. (Cần chạy `voice-agent run` với micro và lấy dữ liệu từ `logs/`.)
 
 ## 3. Tổng hợp
 
