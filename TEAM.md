@@ -10,8 +10,6 @@ Lớp (L3A / L3B): L3B
 | STT | Họ tên | MSSV | Vai trò | Phần việc chính |
 | --- | --- | --- | --- | --- |
 | 1 | Ngô Ngọc Hải | 2A202603939 | Trưởng nhóm | Toàn bộ bài: knowledge base TechStore, bộ eval, tuning, đánh giá end-to-end, video demo |
-| 2 | | | Thành viên | |
-| 3 | | | Thành viên | |
 
 ## Phần cá nhân
 
